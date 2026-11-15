@@ -73,7 +73,9 @@ const mediaData = /* GROQ */ `
 			url,
 			creditLine,
 			${imageMetadata}
-		}
+		},
+    crop,
+    hotspot
 	}
 `
 

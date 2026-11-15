@@ -42,7 +42,6 @@ export type Tag = {
   slug: Slug
   description: RequiredFormattedText
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type SanityImageAssetReference = {
@@ -110,7 +109,6 @@ export type Member = {
   }
   handles?: Handles
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type Handles = {
@@ -352,7 +350,6 @@ export type Committee = {
   description: RequiredFormattedText
   useCustomCss?: boolean
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type CategoryReference = {
@@ -459,7 +456,6 @@ export type Series = {
   description: RequiredFormattedText
   useCustomCss?: boolean
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type Category = {
@@ -473,7 +469,6 @@ export type Category = {
   description: RequiredFormattedText
   useCustomCss?: boolean
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type SeoMetadataTagText = string

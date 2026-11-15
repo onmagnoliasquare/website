@@ -148,13 +148,6 @@
           "name": "metaInfo"
         },
         "optional": true
-      },
-      "copypaste": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
-        },
-        "optional": true
       }
     }
   },
@@ -521,13 +514,6 @@
         "value": {
           "type": "inline",
           "name": "metaInfo"
-        },
-        "optional": true
-      },
-      "copypaste": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
         },
         "optional": true
       }
@@ -1576,13 +1562,6 @@
           "name": "metaInfo"
         },
         "optional": true
-      },
-      "copypaste": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
-        },
-        "optional": true
       }
     }
   },
@@ -2239,13 +2218,6 @@
           "name": "metaInfo"
         },
         "optional": true
-      },
-      "copypaste": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
-        },
-        "optional": true
       }
     }
   },
@@ -2320,13 +2292,6 @@
         "value": {
           "type": "inline",
           "name": "metaInfo"
-        },
-        "optional": true
-      },
-      "copypaste": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
         },
         "optional": true
       }

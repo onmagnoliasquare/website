@@ -42,7 +42,6 @@ export type Tag = {
   slug: Slug
   description: RequiredFormattedText
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type SanityImageAssetReference = {
@@ -110,7 +109,6 @@ export type Member = {
   }
   handles?: Handles
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type Handles = {
@@ -352,7 +350,6 @@ export type Committee = {
   description: RequiredFormattedText
   useCustomCss?: boolean
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type CategoryReference = {
@@ -459,7 +456,6 @@ export type Series = {
   description: RequiredFormattedText
   useCustomCss?: boolean
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type Category = {
@@ -473,7 +469,6 @@ export type Category = {
   description: RequiredFormattedText
   useCustomCss?: boolean
   metaInfo?: MetaInfo
-  copypaste?: string
 }
 
 export type SeoMetadataTagText = string
@@ -745,7 +740,7 @@ export type MaybeCategoryPageQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeCategoryPagePaginateArticlesQuery
-// Query: *[_type == "article" && category->slug.current == $slug && (date < $lastDate || (date == $lastDate && _id > $lastId))] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}	}
+// Query: *[_type == "article" && category->slug.current == $slug && (date < $lastDate || (date == $lastDate && _id > $lastId))] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}	}
 export type MaybeCategoryPagePaginateArticlesQueryResult = Array<{
   _id: string
   _type: 'article'
@@ -785,8 +780,8 @@ export type MaybeCategoryPagePaginateArticlesQueryResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -794,7 +789,7 @@ export type MaybeCategoryPagePaginateArticlesQueryResult = Array<{
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeCategoryPageInitialArticlesQuery
-// Query: *[_type == "article" && category->slug.current == $slug] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}	}
+// Query: *[_type == "article" && category->slug.current == $slug] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}	}
 export type MaybeCategoryPageInitialArticlesQueryResult = Array<{
   _id: string
   _type: 'article'
@@ -834,8 +829,8 @@ export type MaybeCategoryPageInitialArticlesQueryResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -855,7 +850,7 @@ export type MaybeSeriesPageQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeSeriesPageInitialArticlesQuery
-// Query: *[_type == "article" && series->slug.current == $slug] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}	}
+// Query: *[_type == "article" && series->slug.current == $slug] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}	}
 export type MaybeSeriesPageInitialArticlesQueryResult = Array<{
   _id: string
   _type: 'article'
@@ -895,8 +890,8 @@ export type MaybeSeriesPageInitialArticlesQueryResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -934,7 +929,7 @@ export type MaybeTagPageQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeTagPageInitialArticlesQuery
-// Query: *[_type == "article" && $slug in tags[]->slug.current] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}	}
+// Query: *[_type == "article" && $slug in tags[]->slug.current] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}	}
 export type MaybeTagPageInitialArticlesQueryResult = Array<{
   _id: string
   _type: 'article'
@@ -974,8 +969,8 @@ export type MaybeTagPageInitialArticlesQueryResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -983,7 +978,7 @@ export type MaybeTagPageInitialArticlesQueryResult = Array<{
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeSingleMemberArticlesQuery
-// Query: *[_type == "article" && references(*[_type == "member" && slug.current == $slug]._id)] | order(date desc) {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}	}
+// Query: *[_type == "article" && references(*[_type == "member" && slug.current == $slug]._id)] | order(date desc) {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}	}
 export type MaybeSingleMemberArticlesQueryResult = Array<{
   _id: string
   _type: 'article'
@@ -1023,8 +1018,8 @@ export type MaybeSingleMemberArticlesQueryResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1032,7 +1027,7 @@ export type MaybeSingleMemberArticlesQueryResult = Array<{
 
 // Source: src/lib/sanity/queries.ts
 // Variable: homepageArticleQuery
-// Query: *[_type == "article" && category.slug.current != "multimedia"] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}	}
+// Query: *[_type == "article" && category.slug.current != "multimedia"] | order(date desc) [0..19] {				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}	}
 export type HomepageArticleQueryResult = Array<{
   _id: string
   _type: 'article'
@@ -1072,8 +1067,8 @@ export type HomepageArticleQueryResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1090,7 +1085,7 @@ export type SitemapArticlesDataQueryResult = Array<{
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeArticlePageQuery
-// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug]{				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	},		metaInfo,		content[]{			...,			_type == "image" => {				...,				...asset-> { 	metadata { blurHash, dimensions }, creditLine },			}		},	}[0]
+// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug]{				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	},		metaInfo,		content[]{			...,			_type == "image" => {				...,				...asset-> { 	metadata { blurHash, dimensions }, creditLine },			}		},	}[0]
 export type MaybeArticlePageQueryResult = {
   _id: string
   _type: 'article'
@@ -1130,8 +1125,8 @@ export type MaybeArticlePageQueryResult = {
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1192,7 +1187,7 @@ export type MaybeArticlePageQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeArticlePageDataQuery
-// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug]{				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	},		metaInfo	}[0]
+// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug]{				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	},		metaInfo	}[0]
 export type MaybeArticlePageDataQueryResult = {
   _id: string
   _type: 'article'
@@ -1232,8 +1227,8 @@ export type MaybeArticlePageDataQueryResult = {
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1300,7 +1295,7 @@ export type MaybeArticleContentQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeArticleHeaderMediaQuery
-// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug] {    	media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}  }[0]
+// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug] {    	media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}  }[0]
 export type MaybeArticleHeaderMediaQueryResult = {
   media: {
     asset: {
@@ -1313,8 +1308,8 @@ export type MaybeArticleHeaderMediaQueryResult = {
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1322,7 +1317,7 @@ export type MaybeArticleHeaderMediaQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: maybeSingleArticleQuery
-// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug]{				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	},		metaInfo	}[0]
+// Query: *[_type == "article" && category->slug.current == $category && slug.current == $slug]{				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	},		metaInfo	}[0]
 export type MaybeSingleArticleQueryResult = {
   _id: string
   _type: 'article'
@@ -1362,8 +1357,8 @@ export type MaybeSingleArticleQueryResult = {
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1372,7 +1367,7 @@ export type MaybeSingleArticleQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: relatedArticlesTypeA
-// Query: *[_type == "article" && slug.current != $slug] | score(    boost(references($authors), 4),    boost(date match $date, 1.5),    boost(title match $title, 1.2),    boost(category._ref match $categoryId, 2.3),    // boost(content[].children[].text match $content, 4),  ) | order(_score desc) [0..8] {    _score,				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		}	}  } //[ _score > 0 ]
+// Query: *[_type == "article" && slug.current != $slug] | score(    boost(references($authors), 4),    boost(date match $date, 1.5),    boost(title match $title, 1.2),    boost(category._ref match $categoryId, 2.3),    // boost(content[].children[].text match $content, 4),  ) | order(_score desc) [0..8] {    _score,				_id,	_type,		title,	"slug": slug.current,	subtitle,	date,	updatedDate,	authors[]->{ 	_id,	name,	"slug": slug.current },	tags[]->{ 	_id,	name,	"slug": slug.current },	category->{ 	_id,	name,	"slug": slug.current },	series->{ 	_id,	name,	"slug": slug.current },		media {		...,		asset->{			_id,			url,			creditLine,				metadata { blurHash, dimensions }		},    crop,    hotspot	}  } //[ _score > 0 ]
 export type RelatedArticlesTypeAResult = Array<{
   _score: null
   _id: string
@@ -1413,8 +1408,8 @@ export type RelatedArticlesTypeAResult = Array<{
       } | null
     } | null
     media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
     alt?: RequiredFormattedString
     _type: 'image'
   } | null
@@ -1494,24 +1489,24 @@ declare global {
     '\n\t*[_type == "member" && _id == $id] {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n\n\t}[0]\n': MaybeMemberQueryResult
     '\n\t*[_type == "member" && slug.current == $slug] {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n,\n\t\t\n\tyear,\n\tbio,\n\thandles,\n\tfrom,\n\tportrait { ..., asset-> },\n\tcommittee->{ name }\n,\n\t\tmetaInfo\n\t}[0]\n': MaybeMemberPageQueryResult
     '\n\t*[_type == "category" && slug.current == $slug] {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n,\n\t\tdescription,\n\t\tuseCustomCss,\n\t\tmetaInfo\n\t}[0]\n': MaybeCategoryPageQueryResult
-    '\n\t*[_type == "article" && category->slug.current == $slug && (date < $lastDate || (date == $lastDate && _id > $lastId))] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n\t}\n': MaybeCategoryPagePaginateArticlesQueryResult
-    '\n\t*[_type == "article" && category->slug.current == $slug] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n\t}\n': MaybeCategoryPageInitialArticlesQueryResult
+    '\n\t*[_type == "article" && category->slug.current == $slug && (date < $lastDate || (date == $lastDate && _id > $lastId))] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n\t}\n': MaybeCategoryPagePaginateArticlesQueryResult
+    '\n\t*[_type == "article" && category->slug.current == $slug] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n\t}\n': MaybeCategoryPageInitialArticlesQueryResult
     '\n\t*[_type == "series" && slug.current == $slug] {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n,\n\t\tdescription,\n\t\tuseCustomCss,\n\t\tmetaInfo\n\t}[0]\n': MaybeSeriesPageQueryResult
-    '\n\t*[_type == "article" && series->slug.current == $slug] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n\t}\n': MaybeSeriesPageInitialArticlesQueryResult
+    '\n\t*[_type == "article" && series->slug.current == $slug] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n\t}\n': MaybeSeriesPageInitialArticlesQueryResult
     '\n\t*[_type == "series" && count(*[_type == "article" && references(^._id)]) >= 1] | order(lower(name) asc) {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n,\n\t\tdescription\n\t}\n': MaybeAllSeriesQueryResult
     '\n\t*[_type == "tag"] | order(lower(name) asc) {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n\n\t}\n': MaybeAllTagsQueryResult
     '\n\t*[_type == "tag" && slug.current == $slug] {\n\t\t\n\t_id,\n\tname,\n\t"slug": slug.current\n,\n\t\tdescription,\n\t\tmetaInfo\n\t}[0]\n': MaybeTagPageQueryResult
-    '\n\t*[_type == "article" && $slug in tags[]->slug.current] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n\t}\n': MaybeTagPageInitialArticlesQueryResult
-    '\n\t*[_type == "article" && references(*[_type == "member" && slug.current == $slug]._id)] | order(date desc) {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n\t}\n': MaybeSingleMemberArticlesQueryResult
-    '\n\t*[_type == "article" && category.slug.current != "multimedia"] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n\t}\n': HomepageArticleQueryResult
+    '\n\t*[_type == "article" && $slug in tags[]->slug.current] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n\t}\n': MaybeTagPageInitialArticlesQueryResult
+    '\n\t*[_type == "article" && references(*[_type == "member" && slug.current == $slug]._id)] | order(date desc) {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n\t}\n': MaybeSingleMemberArticlesQueryResult
+    '\n\t*[_type == "article" && category.slug.current != "multimedia"] | order(date desc) [0..19] {\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n\t}\n': HomepageArticleQueryResult
     "\n\t*[_type == \"article\"] {\n\t\t'slug': slug.current,\n\t\t'category': category->slug.current,\n\t\t'date': coalesce(updatedDate, date),\n\t}\n":
       SitemapArticlesDataQueryResult | SitemapArticlesQueryResult
-    '\n\t*[_type == "article" && category->slug.current == $category && slug.current == $slug]{\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n,\n\t\tmetaInfo,\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == "image" => {\n\t\t\t\t...,\n\t\t\t\t...asset-> { \n\tmetadata { blurHash, dimensions }\n, creditLine },\n\t\t\t}\n\t\t},\n\t}[0]\n': MaybeArticlePageQueryResult
-    '\n\t*[_type == "article" && category->slug.current == $category && slug.current == $slug]{\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n,\n\t\tmetaInfo\n\t}[0]\n':
+    '\n\t*[_type == "article" && category->slug.current == $category && slug.current == $slug]{\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n,\n\t\tmetaInfo,\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == "image" => {\n\t\t\t\t...,\n\t\t\t\t...asset-> { \n\tmetadata { blurHash, dimensions }\n, creditLine },\n\t\t\t}\n\t\t},\n\t}[0]\n': MaybeArticlePageQueryResult
+    '\n\t*[_type == "article" && category->slug.current == $category && slug.current == $slug]{\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n,\n\t\tmetaInfo\n\t}[0]\n':
       MaybeArticlePageDataQueryResult | MaybeSingleArticleQueryResult
     '\n\t*[_type == "article" && category->slug.current == $category && slug.current == $slug]{\n    content[]{\n      ...,\n      _type == "image" => {\n        ...,\n        ...asset-> { \n\tmetadata { blurHash, dimensions }\n, creditLine },\n      }\n    }\n\t}[0]\n': MaybeArticleContentQueryResult
-    '\n  *[_type == "article" && category->slug.current == $category && slug.current == $slug] {\n    \n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n  }[0]\n': MaybeArticleHeaderMediaQueryResult
-    '\n  *[_type == "article" && slug.current != $slug] | score(\n    boost(references($authors), 4),\n    boost(date match $date, 1.5),\n    boost(title match $title, 1.2),\n    boost(category._ref match $categoryId, 2.3),\n    // boost(content[].children[].text match $content, 4),\n  ) | order(_score desc) [0..8] {\n    _score,\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t}\n\t}\n\n\n  } //[ _score > 0 ]\n': RelatedArticlesTypeAResult
+    '\n  *[_type == "article" && category->slug.current == $category && slug.current == $slug] {\n    \n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n  }[0]\n': MaybeArticleHeaderMediaQueryResult
+    '\n  *[_type == "article" && slug.current != $slug] | score(\n    boost(references($authors), 4),\n    boost(date match $date, 1.5),\n    boost(title match $title, 1.2),\n    boost(category._ref match $categoryId, 2.3),\n    // boost(content[].children[].text match $content, 4),\n  ) | order(_score desc) [0..8] {\n    _score,\n\t\t\n\t\n\t_id,\n\t_type\n,\n\t\n\ttitle,\n\t"slug": slug.current,\n\tsubtitle,\n\tdate,\n\tupdatedDate,\n\tauthors[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\ttags[]->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tcategory->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n },\n\tseries->{ \n\t_id,\n\tname,\n\t"slug": slug.current\n }\n,\n\t\n\tmedia {\n\t\t...,\n\t\tasset->{\n\t\t\t_id,\n\t\t\turl,\n\t\t\tcreditLine,\n\t\t\t\n\tmetadata { blurHash, dimensions }\n\n\t\t},\n    crop,\n    hotspot\n\t}\n\n\n  } //[ _score > 0 ]\n': RelatedArticlesTypeAResult
     '\n\t*[_type == "member"] {\n\t\t\'slug\': slug.current,\n\t\tupdatedAt\n\t}\n': SitemapAuthorsQueryResult
     '\n\t*[_type == "series"] {\n\t\t\'slug\': slug.current,\n\t\tdate\n\t}\n': SitemapSeriesQueryResult
     '\n\t*[_type == "tag"] {\n\t\t\'slug\': slug.current,\n\t\tdate\n\t}\n': SitemapTagsQueryResult
