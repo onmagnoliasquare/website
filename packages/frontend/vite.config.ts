@@ -18,7 +18,7 @@ export default defineConfig({
       compilerOptions: { dev: true, modernAst: true, experimental: { async: true } },
       experimental: { remoteFunctions: true },
       paths: { relative: true },
-      adapter: adapterCloudflare({ config: './wrangler.jsonc' }),
+      adapter: adapterCloudflare(),
       // If you're looking for the `#lib` or `#components` aliases, those are
       // declared in `imports` in package.json and do NOT need to be defined here.
       version: {
