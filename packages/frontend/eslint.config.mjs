@@ -18,7 +18,11 @@ const svelteConfig = loadedConfig && { compilerOptions: loadedConfig.config.comp
 
 export default defineConfig([
   ...baseConfig,
-  globalIgnores(['./src/lib/sanity/types.generated.ts', 'worker-configuration.d.ts']),
+  globalIgnores([
+    './src/lib/sanity/types.generated.ts',
+    'worker-configuration.d.ts',
+    '.cloudflare/types/index.d.ts',
+  ]),
   // Other config for non-Svelte files
   ts.configs.strictTypeChecked,
   ts.configs.stylisticTypeChecked,
