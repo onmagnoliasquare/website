@@ -1710,7 +1710,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/build-output-utils@npm:1.0.4, @cloudflare/build-output-utils@npm:^1.0.0-rc.8":
+"@cloudflare/build-output-utils@npm:1.0.4, @cloudflare/build-output-utils@npm:^1.0.0, @cloudflare/build-output-utils@npm:^1.0.0-rc.8":
   version: 1.0.4
   resolution: "@cloudflare/build-output-utils@npm:1.0.4"
   dependencies:
@@ -1719,7 +1719,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/config@npm:1.3.0, @cloudflare/config@npm:^1.0.0-rc.7":
+"@cloudflare/config@npm:1.3.0, @cloudflare/config@npm:^1.0.0, @cloudflare/config@npm:^1.0.0-rc.7":
   version: 1.3.0
   resolution: "@cloudflare/config@npm:1.3.0"
   dependencies:
@@ -1735,7 +1735,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/runtime-types@npm:1.0.6":
+"@cloudflare/runtime-types@npm:1.0.6, @cloudflare/runtime-types@npm:^1.0.0":
   version: 1.0.6
   resolution: "@cloudflare/runtime-types@npm:1.0.6"
   dependencies:
@@ -8488,12 +8488,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"baseline-browser-mapping@npm:2.11.45, baseline-browser-mapping@npm:^2.11.37":
-  version: 2.11.45
-  resolution: "baseline-browser-mapping@npm:2.11.45"
+"baseline-browser-mapping@npm:2.11.46":
+  version: 2.11.46
+  resolution: "baseline-browser-mapping@npm:2.11.46"
   bin:
     baseline-browser-mapping: dist/cli.cjs
-  checksum: 10c0/32c4dbc87bf4bdf32cbc5d1f386439ae013869f070ec225eedeea5e8a087d1964dd3a50a0174a587b7f7ce134848c28d3c5512269a7624e7d4800531190bae57
+  checksum: 10c0/223b326d92e2940c5ca2cd1bc339718d20179e51d8ed5c688ab4fc0b72103f8865861cae1662b36af598e206123e7a30cc3e979e5126b365f6f1046317303358
   languageName: node
   linkType: hard
 
@@ -8503,6 +8503,15 @@ __metadata:
   bin:
     baseline-browser-mapping: dist/cli.cjs
   checksum: 10c0/62abc56f5afad332e9da97bbb1c0fac78a455c67ce94564007b3eb8e6051bcea2c1c8b14e21a34d00deefca9cd4c08d9c980aee5be662bb68f52f7a71556f2ea
+  languageName: node
+  linkType: hard
+
+"baseline-browser-mapping@npm:^2.11.37":
+  version: 2.11.45
+  resolution: "baseline-browser-mapping@npm:2.11.45"
+  bin:
+    baseline-browser-mapping: dist/cli.cjs
+  checksum: 10c0/32c4dbc87bf4bdf32cbc5d1f386439ae013869f070ec225eedeea5e8a087d1964dd3a50a0174a587b7f7ce134848c28d3c5512269a7624e7d4800531190bae57
   languageName: node
   linkType: hard
 
@@ -8788,6 +8797,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cf@npm:1.2.0":
+  version: 1.2.0
+  resolution: "cf@npm:1.2.0"
+  dependencies:
+    "@cloudflare/build-output-utils": "npm:^1.0.0"
+    "@cloudflare/config": "npm:^1.0.0"
+    "@cloudflare/runtime-types": "npm:^1.0.0"
+    miniflare: "npm:^5.20261207.0"
+  bin:
+    cf: ./bin/cf
+    cloudflare: ./bin/cf
+  checksum: 10c0/03b4d1df641f27a39576155831fe68dfa47170b7bf3fc80f16836077dfe531755038686892b2432c62e9108b7a3d5c0223f295e51bc3d18349e6dbfb4262e0d0
+  languageName: node
+  linkType: hard
+
 "chai@npm:^6.3.0":
   version: 6.3.0
   resolution: "chai@npm:6.3.0"
@@ -8999,7 +9023,7 @@ __metadata:
     "@types/node": "npm:26.6.12"
     "@types/react": "npm:^19.3.4"
     archiver-utils: "npm:^5.0.2"
-    baseline-browser-mapping: "npm:2.11.45"
+    baseline-browser-mapping: "npm:2.11.46"
     eslint: "npm:^10.17.0"
     prettier: "npm:^3.10.3"
     prettier-plugin-tailwindcss: "npm:^0.8.1"
@@ -10790,7 +10814,7 @@ __metadata:
     prettier: "npm:^3.10.3"
     prettier-plugin-svelte: "npm:4.2.0"
     super-sitemap: "npm:2.0.6"
-    svelte: "npm:^5.61.1"
+    svelte: "npm:^5.63.0"
     svelte-check: "npm:^4.8.1"
     svelte-eslint-parser: "npm:1.13.0"
     svelte-meta-tags: "npm:^5.0.3"
@@ -10798,7 +10822,7 @@ __metadata:
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:~6"
     valibot: "npm:1.6.0"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
     wrangler: "npm:^4.176.0"
   languageName: unknown
@@ -12238,9 +12262,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lint-staged@npm:^17.7.0":
-  version: 17.7.0
-  resolution: "lint-staged@npm:17.7.0"
+"lint-staged@npm:^17.7.1":
+  version: 17.7.1
+  resolution: "lint-staged@npm:17.7.1"
   dependencies:
     picomatch: "npm:^4.0.7"
     string-argv: "npm:^0.4.0"
@@ -12251,7 +12275,7 @@ __metadata:
       optional: true
   bin:
     lint-staged: bin/lint-staged.js
-  checksum: 10c0/dec222c7de410e3c5c365e95f2697406368a08184251cee59ba28ac9f0b7d52e35391a3083425f141da8402e85f3d12084cc4e0986a989545b84bc6c2f2c9434
+  checksum: 10c0/a4bfb09642cdd77e2e3938fefc2664a94bb326887b158426fbc00dd5ec482257bd448e838ef5682c294b3aa40af021be90fdaa362df3053d85ef5e5c5944f377
   languageName: node
   linkType: hard
 
@@ -12629,7 +12653,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"miniflare@npm:5.20261216.0":
+"miniflare@npm:5.20261216.0, miniflare@npm:^5.20261207.0":
   version: 5.20261216.0
   resolution: "miniflare@npm:5.20261216.0"
   dependencies:
@@ -14411,7 +14435,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.5.0":
+"rolldown@npm:~1.5.0, rolldown@npm:~1.5.1":
   version: 1.5.1
   resolution: "rolldown@npm:1.5.1"
   dependencies:
@@ -15431,9 +15455,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"svelte@npm:^5.61.1":
-  version: 5.61.1
-  resolution: "svelte@npm:5.61.1"
+"svelte@npm:^5.63.0":
+  version: 5.63.0
+  resolution: "svelte@npm:5.63.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
     "@jridgewell/sourcemap-codec": "npm:^1.6.0"
@@ -15442,7 +15466,6 @@ __metadata:
     acorn: "npm:^8.18.0"
     aria-query: "npm:5.3.1"
     axobject-query: "npm:^4.1.0"
-    clsx: "npm:^2.1.1"
     devalue: "npm:^6.0.4"
     esm-env: "npm:^1.2.1"
     esrap: "npm:^2.4.2"
@@ -15450,7 +15473,7 @@ __metadata:
     locate-character: "npm:^3.0.0"
     magic-string: "npm:^0.30.11"
     zimmerframe: "npm:^1.1.2"
-  checksum: 10c0/f96550719feb17142e2a870d12cb9963b428bbc2333685f0c66299a06da3a5700bc5a202904a33acd8d32518bf19805747b4223e0dc39ed73064e781aa59c1a1
+  checksum: 10c0/8f7ee0d5b1e4c008d5a27931550a3c6fb5f89662f48e0abce6643e9a9719928dc3db8985f7b10a5e4666855e297550a9f044545ef1f41bd2ee840615d298b2ad
   languageName: node
   linkType: hard
 
@@ -16248,7 +16271,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.3.6, vite@npm:^8.4.1, vite@npm:^8.4.4":
+"vite@npm:^8.3.6, vite@npm:^8.4.1":
   version: 8.4.4
   resolution: "vite@npm:8.4.4"
   dependencies:
@@ -16305,6 +16328,66 @@ __metadata:
   bin:
     vite: bin/vite.js
   checksum: 10c0/530e87079b868977a06654ce9905797fff8860e0e76dc5344ae4ad8388eb3d77683df3e704d03b5861d9a3bac76220f77ddd7ceea633b6544c1036e51708d80c
+  languageName: node
+  linkType: hard
+
+"vite@npm:^8.4.5":
+  version: 8.4.5
+  resolution: "vite@npm:8.4.5"
+  dependencies:
+    fsevents: "npm:~2.3.3"
+    lightningcss: "npm:^1.33.0"
+    napi-windows-process-start-time: "npm:^0.1.0"
+    picomatch: "npm:^4.0.7"
+    postcss: "npm:^8.5.35"
+    rolldown: "npm:~1.5.1"
+    tinyglobby: "npm:^0.2.17"
+  peerDependencies:
+    "@types/node": ^20.19.0 || >=22.12.0
+    "@vitejs/devtools": ^0.7.1 || ^0.8.0 || ^0.9.0
+    esbuild: ^0.27.0 || ^0.28.0
+    jiti: ">=1.21.0"
+    less: ^4.0.0
+    sass: ^1.70.0
+    sass-embedded: ^1.70.0
+    stylus: ">=0.54.8"
+    sugarss: ^5.0.0
+    terser: ^5.16.0
+    tsx: ^4.8.1
+    yaml: ^2.4.2
+  dependenciesMeta:
+    fsevents:
+      optional: true
+    napi-windows-process-start-time:
+      optional: true
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+    "@vitejs/devtools":
+      optional: true
+    esbuild:
+      optional: true
+    jiti:
+      optional: true
+    less:
+      optional: true
+    sass:
+      optional: true
+    sass-embedded:
+      optional: true
+    stylus:
+      optional: true
+    sugarss:
+      optional: true
+    terser:
+      optional: true
+    tsx:
+      optional: true
+    yaml:
+      optional: true
+  bin:
+    vite: bin/vite.js
+  checksum: 10c0/b6fb5992dc32e1f11d71be35e02094b2bdf539633b5d93a744714b16af6792e2e4eca4fa854ae98962d59a508d5f05d402351f35e7e1b884c50970e17e00ad1a
   languageName: node
   linkType: hard
 
@@ -16551,13 +16634,14 @@ __metadata:
     "@typescript/native": "npm:typescript@7"
     "@vitest/coverage-v8": "npm:^5.1.2"
     "@vitest/ui": "npm:^5.1.2"
+    cf: "npm:1.2.0"
     eslint: "npm:^10.17.0"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-svelte: "npm:^3.24.1"
     globals: "npm:^17.15.0"
     husky: "npm:^9.1.7"
     jsdom: "npm:^31.3.0"
-    lint-staged: "npm:^17.7.0"
+    lint-staged: "npm:^17.7.1"
     micromatch: "npm:^4.0.8"
     prettier: "npm:^3.10.3"
     prettier-plugin-groq: "npm:0.2.5"
@@ -16565,12 +16649,12 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     styled-components: "npm:^6.7.0"
-    svelte: "npm:^5.61.1"
+    svelte: "npm:^5.63.0"
     svelte-language-server: "npm:0.19.2"
     tslib: "npm:^2.9.1"
     typescript: "npm:~6"
     typescript-svelte-plugin: "npm:0.3.56"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
     wrangler: "npm:^4.176.0"
   languageName: unknown
