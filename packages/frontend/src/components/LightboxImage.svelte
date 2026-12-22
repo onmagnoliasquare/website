@@ -1,0 +1,125 @@
+<style>
+/* scrollbar gutter set to stable to avoid layout shift when disabling scrolling*/
+:global(html) {
+  scrollbar-gutter: stable;
+}
+
+dialog {
+  transform: translateY(-6vh);
+  margin: auto;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+</style>
+
+<script lang="ts">
+import PhotoCaption from '#components/custom/PhotoCaption.svelte'
+import P from '#components/defaults/P.svelte'
+import Image from '#components/Image.svelte'
+import type { SanityImageAsset } from '#lib/sanity/types.generated.ts'
+
+type ImageAsset = SanityImageAsset & { creditLine: string; alt: string }
+
+interface Props {
+  media: ImageAsset
+  clickable?: boolean
+}
+
+let { media, clickable = true }: Props = $props()
+
+let isExpanded = $state(false)
+
+function openLightbox(): void {
+  if (!clickable) return
+  isExpanded = true
+}
+
+function closeLightbox(): void {
+  isExpanded = false
+}
+
+function lightbox(node: HTMLDialogElement): { destroy: () => void } {
+  const prevOverflow = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+
+  node.showModal()
+
+  const handleClose = () => {
+    document.body.style.overflow = prevOverflow
+    isExpanded = false
+  }
+  node.addEventListener('close', handleClose)
+
+  return {
+    destroy() {
+      node.removeEventListener('close', handleClose)
+      document.body.style.overflow = prevOverflow
+      if (node.open) {
+        node.close()
+      }
+    },
+  }
+}
+
+function handleBackdropClick(event: MouseEvent): void {
+  if (event.target === event.currentTarget) {
+    closeLightbox()
+  }
+}
+</script>
+
+{#snippet figureContent()}
+  <figure class="center max-w-xl">
+    <Image
+      media={media}
+      loading="lazy"
+      class="mb-2"
+      width={media.metadata?.dimensions?.width ?? 1920}
+      height={media.metadata?.dimensions?.height ?? 1080}
+      blurHash={media.metadata?.blurHash}
+      alt={media.alt} />
+    <figcaption>
+      {#if media.title}
+        <h2 class="mb-1 font-bold tracking-wide">{media.title}</h2>
+      {/if}
+      {#if media.description ?? media.creditLine}
+        <div class="flex flex-col space-y-1">
+          {#if media.description}
+            <P class="text-sm">
+              {media.description}
+            </P>
+          {/if}
+          {#if media.creditLine}
+            <PhotoCaption>
+              {media.creditLine}
+            </PhotoCaption>
+          {/if}
+        </div>
+      {/if}
+    </figcaption>
+  </figure>
+{/snippet}
+
+{#if clickable}
+  <button type="button" onclick={openLightbox}>
+    {@render figureContent()}
+  </button>
+{:else}
+  {@render figureContent()}
+{/if}
+
+{#if isExpanded}
+  <dialog use:lightbox onclick={handleBackdropClick}>
+    <Image
+      media={media}
+      alt={media.alt}
+      width={media.metadata?.dimensions?.width ?? 1920}
+      height={media.metadata?.dimensions?.height ?? 1080}
+      loading="eager" />
+    <button type="button" onclick={closeLightbox}>Close</button>
+  </dialog>
+{/if}
