@@ -1,3 +1,8 @@
+<!--
+@component
+LightBoxImage component is a wrapper around the <Image> component that handles
+rendering and displaying a modal on click to allow navigation.
+-->
 <style>
 /* scrollbar gutter set to stable to avoid layout shift when disabling scrolling*/
 :global(html) {
