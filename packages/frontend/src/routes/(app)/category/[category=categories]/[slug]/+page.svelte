@@ -9,8 +9,6 @@ hr.dotted {
 import type { PageProps } from './$types'
 import Tag from '#components/Tag.svelte'
 import Subtitle from '#components/defaults/Subtitle.svelte'
-import PhotoCaption from '#components/custom/PhotoCaption.svelte'
-import Image from '#components/Image.svelte'
 import ByLine from '#components/article/ByLine.svelte'
 import DateLine from '#components/article/DateLine.svelte'
 import ArticleContent from '#components/article/ArticleContent.svelte'
@@ -25,7 +23,7 @@ import { dev } from '$app/env'
 import type { ArticleQueryResult, CategoryPageInitialArticles } from '#lib/sanity/types.ts'
 import type { RelatedArticlesTypeAResult } from '#lib/sanity/types.generated.ts'
 import { isAPIError, type APIError } from '#lib/types/index.ts'
-import type { SanityImageSource } from '@sanity/image-url'
+import LightboxImage from '#components/LightboxImage.svelte'
 
 let { data }: PageProps = $props()
 let headerMedia = $derived(data.article.media)
@@ -105,30 +103,25 @@ const getRelatedArticles = async (
           </div>
         {/if}
       </div>
-      {#if headerMedia}
+      <!-- header image (in most cases) in article page -->
+      {#if headerMedia?.asset}
         <div class="center w-full">
-          <figure class="center mb-1 pb-1 sm:mb-4 sm:pb-4">
-            <div class="mb-2">
-              <Image
-                media={headerMedia.asset as SanityImageSource}
-                alt={headerMediaAlt}
-                width={1920}
-                height={1080}
-                priority={true}
-                blurHash={headerMedia.asset?.metadata?.blurHash}
-                loading="eager" />
-            </div>
-            {#if headerMediaCreditLine}
-              <figcaption class="p-3 pt-1 sm:p-1">
-                <PhotoCaption>
-                  {headerMediaCreditLine}
-                </PhotoCaption>
-              </figcaption>
-            {/if}
-          </figure>
+          <LightboxImage
+            media={{
+              ...headerMedia.asset,
+              alt: headerMediaAlt ?? '',
+              creditLine: headerMediaCreditLine,
+            }}
+            figureClass="center mb-1 pb-1 sm:mb-4 sm:pb-4"
+            figcaptionClass="p-3 pt-1 sm:p-1"
+            width={1920}
+            height={1080}
+            priority={true}
+            loading="eager" />
         </div>
       {/if}
     </div>
+
     <div class="mb-4 flex flex-col p-2 sm:ml-4 sm:pl-4">
       <div class="align-center flex flex-row items-baseline pb-1">
         <ByLine authors={authors} />&nbsp;
