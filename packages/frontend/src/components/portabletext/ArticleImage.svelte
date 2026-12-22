@@ -11,4 +11,4 @@ let { portableText }: Props = $props()
 let { value } = $derived(portableText)
 </script>
 
-<LightboxImage media={value} clickable={true} />
+<LightboxImage media={value} clickable={true} figureClass="center max-w-xl" />

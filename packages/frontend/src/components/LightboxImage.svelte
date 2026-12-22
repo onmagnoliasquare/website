@@ -25,16 +25,44 @@ dialog::backdrop {
 import PhotoCaption from '#components/custom/PhotoCaption.svelte'
 import P from '#components/defaults/P.svelte'
 import Image from '#components/Image.svelte'
-import type { SanityImageAsset } from '#lib/sanity/types.generated.ts'
+import type { SanityImageSource } from '@sanity/image-url'
+import type {
+  SanityImageAsset,
+  SanityImageDimensions,
+} from '#lib/sanity/types.generated.ts'
 
-type ImageAsset = SanityImageAsset & { creditLine: string; alt: string }
+type ImageAsset = Pick<SanityImageAsset, '_id' | 'url'> & {
+  metadata?: {
+    blurHash: string | null
+    dimensions: SanityImageDimensions | null
+  } | null
+  title?: string
+  description?: string
+  creditLine?: string | null
+  alt: string
+}
 
 interface Props {
   media: ImageAsset
   clickable?: boolean
+  figureClass?: string
+  figcaptionClass?: string
+  loading?: 'lazy' | 'eager'
+  priority?: boolean
+  width?: number
+  height?: number
 }
 
-let { media, clickable = true }: Props = $props()
+let {
+  media,
+  clickable = true,
+  figureClass = '',
+  figcaptionClass = '',
+  loading = 'lazy',
+  priority = false,
+  width = media.metadata?.dimensions?.width ?? 1920,
+  height = media.metadata?.dimensions?.height ?? 1080,
+}: Props = $props()
 
 let isExpanded = $state(false)
 
@@ -78,16 +106,17 @@ function handleBackdropClick(event: MouseEvent): void {
 </script>
 
 {#snippet figureContent()}
-  <figure class="center max-w-xl">
+  <figure class={figureClass}>
     <Image
-      media={media}
-      loading="lazy"
+      media={media as SanityImageSource}
+      {loading}
+      {priority}
       class="mb-2"
-      width={media.metadata?.dimensions?.width ?? 1920}
-      height={media.metadata?.dimensions?.height ?? 1080}
+      {width}
+      {height}
       blurHash={media.metadata?.blurHash}
       alt={media.alt} />
-    <figcaption>
+    <figcaption class={figcaptionClass}>
       {#if media.title}
         <h2 class="mb-1 font-bold tracking-wide">{media.title}</h2>
       {/if}
@@ -110,7 +139,7 @@ function handleBackdropClick(event: MouseEvent): void {
 {/snippet}
 
 {#if clickable}
-  <button type="button" onclick={openLightbox}>
+  <button type="button" class="w-full text-left" onclick={openLightbox}>
     {@render figureContent()}
   </button>
 {:else}
@@ -120,10 +149,10 @@ function handleBackdropClick(event: MouseEvent): void {
 {#if isExpanded}
   <dialog use:lightbox onclick={handleBackdropClick}>
     <Image
-      media={media}
+      media={media as SanityImageSource}
       alt={media.alt}
-      width={media.metadata?.dimensions?.width ?? 1920}
-      height={media.metadata?.dimensions?.height ?? 1080}
+      {width}
+      {height}
       loading="eager" />
     <button type="button" onclick={closeLightbox}>Close</button>
   </dialog>
