@@ -33,8 +33,8 @@ import type {
 
 type ImageAsset = Pick<SanityImageAsset, '_id' | 'url'> & {
   metadata?: {
-    blurHash: string | null
-    dimensions: SanityImageDimensions | null
+    blurHash?: string | null
+    dimensions?: SanityImageDimensions | null
   } | null
   title?: string
   description?: string
