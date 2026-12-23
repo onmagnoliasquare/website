@@ -17,7 +17,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.8);
 }
 </style>
 
@@ -26,10 +26,7 @@ import PhotoCaption from '#components/custom/PhotoCaption.svelte'
 import P from '#components/defaults/P.svelte'
 import Image from '#components/Image.svelte'
 import type { SanityImageSource } from '@sanity/image-url'
-import type {
-  SanityImageAsset,
-  SanityImageDimensions,
-} from '#lib/sanity/types.generated.ts'
+import type { SanityImageAsset, SanityImageDimensions } from '#lib/sanity/types.generated.ts'
 
 type ImageAsset = Pick<SanityImageAsset, '_id' | 'url'> & {
   metadata?: {
@@ -109,11 +106,11 @@ function handleBackdropClick(event: MouseEvent): void {
   <figure class={figureClass}>
     <Image
       media={media as SanityImageSource}
-      {loading}
-      {priority}
+      loading={loading}
+      priority={priority}
       class="mb-2"
-      {width}
-      {height}
+      width={width}
+      height={height}
       blurHash={media.metadata?.blurHash}
       alt={media.alt} />
     <figcaption class={figcaptionClass}>
@@ -139,10 +136,7 @@ function handleBackdropClick(event: MouseEvent): void {
 {/snippet}
 
 {#if clickable}
-  <button
-    type="button"
-    class="w-full text-left"
-    onclick={openLightbox}>
+  <button type="button" class="w-full text-left" onclick={openLightbox}>
     {@render figureContent()}
     <span class="sr-only">Open image in lightbox</span>
   </button>
@@ -151,13 +145,34 @@ function handleBackdropClick(event: MouseEvent): void {
 {/if}
 
 {#if isExpanded}
-  <dialog use:lightbox onclick={handleBackdropClick}>
+  <dialog
+    use:lightbox
+    onclick={handleBackdropClick}
+    class="text-md bg-transparent text-center text-white">
     <Image
       media={media as SanityImageSource}
       alt={media.alt}
-      {width}
-      {height}
+      width={width}
+      height={height}
       loading="eager" />
-    <button type="button" onclick={closeLightbox}>Close</button>
+    {#if media.title}
+      <span class="font-bold">
+        {media.title}
+        <br />
+      </span>
+    {/if}
+    {#if media.description}
+      <span>
+        {media.description}
+        <br />
+      </span>
+    {/if}
+    {#if media.creditLine}
+      <span>
+        Photo by {media.creditLine}
+        <br />
+      </span>
+    {/if}
+    <!-- <button type="button" onclick={closeLightbox}>Close</button> -->
   </dialog>
 {/if}
