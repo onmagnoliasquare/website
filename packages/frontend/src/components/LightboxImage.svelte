@@ -13,7 +13,8 @@ dialog {
   transform: translateY(-6vh);
   margin: auto;
   max-width: 90vw;
-  max-height: 90vh;
+  max-height: 100vh;
+  object-fit: contain;
 }
 
 dialog::backdrop {
