@@ -139,8 +139,12 @@ function handleBackdropClick(event: MouseEvent): void {
 {/snippet}
 
 {#if clickable}
-  <button type="button" class="w-full text-left" onclick={openLightbox}>
+  <button
+    type="button"
+    class="w-full text-left"
+    onclick={openLightbox}>
     {@render figureContent()}
+    <span class="sr-only">Open image in lightbox</span>
   </button>
 {:else}
   {@render figureContent()}
