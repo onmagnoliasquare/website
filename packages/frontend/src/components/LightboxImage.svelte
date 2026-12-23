@@ -12,7 +12,7 @@ rendering and displaying a modal on click to allow navigation.
 dialog {
   transform: translateY(-6vh);
   margin: auto;
-  max-width: 95vw;
+  max-width: 100vw;
   max-height: 100vh;
   object-fit: contain;
 }
@@ -36,6 +36,8 @@ import P from '#components/defaults/P.svelte'
 import Image from '#components/Image.svelte'
 import type { SanityImageSource } from '@sanity/image-url'
 import type { SanityImageAsset, SanityImageDimensions } from '#lib/sanity/types.generated.ts'
+import ChevronLeft from '#components/icons/ChevronLeft.svelte'
+import ChevronRight from '#components/icons/ChevronRight.svelte'
 
 type ImageAsset = Pick<SanityImageAsset, '_id' | 'url'> & {
   metadata?: {
@@ -157,14 +159,28 @@ function handleBackdropClick(event: MouseEvent): void {
   <dialog
     use:lightbox
     onclick={handleBackdropClick}
-    class="text-md flex flex-col items-center justify-center bg-transparent text-center text-white">
-    <Image
-      media={media as SanityImageSource}
-      alt={media.alt}
-      width={width}
-      height={height}
-      loading="eager"
-      class="h-[80vh] w-[90vw] object-contain" />
+    class="text-md flex flex-col items-center bg-transparent text-center text-white">
+    <div class="relative flex h-[80vh] w-[95vw] items-center justify-center">
+      <Image
+        media={media as SanityImageSource}
+        alt={media.alt}
+        width={width}
+        height={height}
+        loading="eager"
+        class="h-[80vh] w-[85vw]! object-contain" />
+      <button
+        type="button"
+        aria-label="Previous image"
+        class="absolute top-1/2 left-1 -translate-y-1/2 text-white">
+        <ChevronLeft />
+      </button>
+      <button
+        type="button"
+        aria-label="Next image"
+        class="absolute top-1/2 right-1 -translate-y-1/2 text-white">
+        <ChevronRight />
+      </button>
+    </div>
     {#if media.title}
       <span class="font-bold">
         {media.title}
@@ -183,6 +199,5 @@ function handleBackdropClick(event: MouseEvent): void {
         <br />
       </span>
     {/if}
-    <!-- <button type="button" onclick={closeLightbox}>Close</button> -->
   </dialog>
 {/if}
