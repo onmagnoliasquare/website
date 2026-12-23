@@ -111,8 +111,6 @@ function handleBackdropClick(event: MouseEvent): void {
 }
 </script>
 
-<!--  -->>
-
 {#snippet figureContent()}
   <figure class={figureClass}>
     <Image
