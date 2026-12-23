@@ -12,16 +12,24 @@ rendering and displaying a modal on click to allow navigation.
 dialog {
   transform: translateY(-6vh);
   margin: auto;
-  max-width: 90vw;
+  max-width: 95vw;
   max-height: 100vh;
   object-fit: contain;
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.75);
 }
 </style>
 
+<!--
+These are greatttt for testing!:
+http://localhost:5173/category/news/the-real-one-in-24-film-challenge-isnt-what-youd-think
+http://localhost:5173/category/multimedia/wandering-around-suzhou-with-study-away-and-portal-students
+http://localhost:5173/category/multimedia/capturing-the-essence-of-a-shanghai-night-market-with-study-away-students
+http://localhost:5173/category/culture/beijing-travel-guide
+http://localhost:5173/category/multimedia/created-by-cosmo-for-test
+-->
 <script lang="ts">
 import PhotoCaption from '#components/custom/PhotoCaption.svelte'
 import P from '#components/defaults/P.svelte'
@@ -103,6 +111,8 @@ function handleBackdropClick(event: MouseEvent): void {
 }
 </script>
 
+<!--  -->>
+
 {#snippet figureContent()}
   <figure class={figureClass}>
     <Image
@@ -149,13 +159,14 @@ function handleBackdropClick(event: MouseEvent): void {
   <dialog
     use:lightbox
     onclick={handleBackdropClick}
-    class="text-md bg-transparent text-center text-white">
+    class="text-md flex flex-col items-center justify-center bg-transparent text-center text-white">
     <Image
       media={media as SanityImageSource}
       alt={media.alt}
       width={width}
       height={height}
-      loading="eager" />
+      loading="eager"
+      class="h-[80vh] w-[90vw] object-contain" />
     {#if media.title}
       <span class="font-bold">
         {media.title}
