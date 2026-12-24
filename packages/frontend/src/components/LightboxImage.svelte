@@ -3,25 +3,6 @@
 LightBoxImage component is a wrapper around the <Image> component that handles
 rendering and displaying a modal on click to allow navigation.
 -->
-<style>
-/* scrollbar gutter set to stable to avoid layout shift when disabling scrolling*/
-:global(html) {
-  scrollbar-gutter: stable;
-}
-
-dialog {
-  transform: translateY(-6vh);
-  margin: auto;
-  max-width: 100vw;
-  max-height: 100vh;
-  object-fit: contain;
-}
-
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.78);
-}
-</style>
-
 <!--
 These are greatttt for testing!:
 http://localhost:5173/category/news/the-real-one-in-24-film-challenge-isnt-what-youd-think
@@ -34,23 +15,13 @@ http://localhost:5173/category/multimedia/created-by-cosmo-for-test
 import PhotoCaption from '#components/custom/PhotoCaption.svelte'
 import P from '#components/defaults/P.svelte'
 import Image from '#components/Image.svelte'
-import LightboxController from '#components/article/LightboxController.svelte'
+import { getContext } from 'svelte'
+import { LIGHTBOX_CONTEXT, type OpenArticleLightbox } from '#components/article/lightboxContext.ts'
 import type { SanityImageSource } from '@sanity/image-url'
-import type { SanityImageAsset, SanityImageDimensions } from '#lib/sanity/types.generated.ts'
-
-type ImageAsset = Pick<SanityImageAsset, '_id' | 'url'> & {
-  metadata?: {
-    blurHash?: string | null
-    dimensions?: SanityImageDimensions | null
-  } | null
-  title?: string
-  description?: string
-  creditLine?: string | null
-  alt: string
-}
+import type { LightboxImageAsset } from '#components/article/lightbox.types.ts'
 
 interface Props {
-  media: ImageAsset
+  media: LightboxImageAsset
   clickable?: boolean
   figureClass?: string
   figcaptionClass?: string
@@ -71,44 +42,10 @@ let {
   height = media.metadata?.dimensions?.height ?? 1080,
 }: Props = $props()
 
-let isExpanded = $state(false)
+const openArticleLightbox = getContext<OpenArticleLightbox | undefined>(LIGHTBOX_CONTEXT)
 
 function openLightbox(): void {
-  if (!clickable) return
-  isExpanded = true
-}
-
-function closeLightbox(): void {
-  isExpanded = false
-}
-
-function lightbox(node: HTMLDialogElement): { destroy: () => void } {
-  const prevOverflow = document.body.style.overflow
-  document.body.style.overflow = 'hidden'
-
-  node.showModal()
-
-  const handleClose = () => {
-    document.body.style.overflow = prevOverflow
-    isExpanded = false
-  }
-  node.addEventListener('close', handleClose)
-
-  return {
-    destroy() {
-      node.removeEventListener('close', handleClose)
-      document.body.style.overflow = prevOverflow
-      if (node.open) {
-        node.close()
-      }
-    },
-  }
-}
-
-function handleBackdropClick(event: MouseEvent): void {
-  if (event.target === event.currentTarget) {
-    closeLightbox()
-  }
+  if (clickable) openArticleLightbox?.(media)
 }
 </script>
 
@@ -146,48 +83,13 @@ function handleBackdropClick(event: MouseEvent): void {
 {/snippet}
 
 {#if clickable}
-  <button type="button" class="w-full text-left" onclick={openLightbox}>
+  <button
+    type="button"
+    class="w-full text-left outline-none focus:outline-none focus-visible:outline-none"
+    onclick={openLightbox}>
     {@render figureContent()}
     <span class="sr-only">Open image in lightbox</span>
   </button>
 {:else}
   {@render figureContent()}
-{/if}
-
-{#if isExpanded}
-  <dialog
-    use:lightbox
-    onclick={handleBackdropClick}
-    class="text-md flex flex-col items-center bg-transparent text-center text-white">
-    <div class="relative flex h-[80vh] w-[95vw] items-center justify-center">
-      <Image
-        media={media as SanityImageSource}
-        alt={media.alt}
-        width={width}
-        height={height}
-        loading="eager"
-        class="h-[78vh] w-[78vw]! object-contain" />
-      <LightboxController />
-    </div>
-    <div class="select-none">
-      {#if media.title}
-        <span class="font-bold">
-          {media.title}
-          <br />
-        </span>
-      {/if}
-      {#if media.description}
-        <span class="text-lg italic">
-          {media.description}
-          <br />
-        </span>
-      {/if}
-      {#if media.creditLine}
-        <span>
-          Photo by {media.creditLine}
-          <br />
-        </span>
-      {/if}
-    </div>
-  </dialog>
 {/if}
