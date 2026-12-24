@@ -16,7 +16,7 @@ import PhotoCaption from '#components/custom/PhotoCaption.svelte'
 import P from '#components/defaults/P.svelte'
 import Image from '#components/Image.svelte'
 import { getContext } from 'svelte'
-import { LIGHTBOX_CONTEXT, type OpenArticleLightbox } from '#components/article/lightboxContext.ts'
+import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
 import type { SanityImageSource } from '@sanity/image-url'
 import type { LightboxImageAsset } from '#components/article/lightbox.types.ts'
 
@@ -42,10 +42,15 @@ let {
   height = media.metadata?.dimensions?.height ?? 1080,
 }: Props = $props()
 
-const openArticleLightbox = getContext<OpenArticleLightbox | undefined>(LIGHTBOX_CONTEXT)
+const lightbox = getContext<ArticleLightboxContext | undefined>(LIGHTBOX_CONTEXT)
+
+function registerThumbnail(node: HTMLButtonElement) {
+  const unregister = lightbox?.registerThumbnail(media, node)
+  return { destroy: () => unregister?.() }
+}
 
 function openLightbox(): void {
-  if (clickable) openArticleLightbox?.(media)
+  if (clickable) lightbox?.openImage(media)
 }
 </script>
 
@@ -85,6 +90,7 @@ function openLightbox(): void {
 {#if clickable}
   <button
     type="button"
+    use:registerThumbnail
     class="w-full text-left outline-none focus:outline-none focus-visible:outline-none"
     onclick={openLightbox}>
     {@render figureContent()}
