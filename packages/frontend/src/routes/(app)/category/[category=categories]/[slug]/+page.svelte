@@ -6,6 +6,7 @@ hr.dotted {
 </style>
 
 <script lang="ts">
+import { setContext } from 'svelte'
 import type { PageProps } from './$types'
 import Tag from '#components/Tag.svelte'
 import Subtitle from '#components/defaults/Subtitle.svelte'
@@ -24,8 +25,12 @@ import type { ArticleQueryResult, CategoryPageInitialArticles } from '#lib/sanit
 import type { RelatedArticlesTypeAResult } from '#lib/sanity/types.generated.ts'
 import { isAPIError, type APIError } from '#lib/types/index.ts'
 import LightboxImage from '#components/LightboxImage.svelte'
+import LightboxController from '#components/article/LightboxController.svelte'
+import { LIGHTBOX_CONTEXT, type OpenArticleLightbox } from '#components/article/lightboxContext'
 
 let { data }: PageProps = $props()
+let lightboxController: { openImage: OpenArticleLightbox } | undefined = $state()
+setContext<OpenArticleLightbox>(LIGHTBOX_CONTEXT, image => lightboxController?.openImage(image))
 let headerMedia = $derived(data.article.media)
 let headerMediaCreditLine = $derived(data.article.media?.asset?.creditLine)
 let headerMediaAlt = $derived(data.article.media?.alt)
@@ -41,6 +46,19 @@ let series = $derived(data.article.series)
 let category = $derived(data.article.category)
 let updatedDate = $derived(data.article.updatedDate)
 let content = $derived(data.article.content)
+let headerLightboxImage = $derived(
+  headerMedia?.asset
+    ? {
+        ...headerMedia.asset,
+        alt: headerMediaAlt ?? '',
+        creditLine: headerMediaCreditLine,
+      }
+    : undefined
+)
+let lightboxImages = $derived([
+  ...(headerLightboxImage ? [headerLightboxImage] : []),
+  ...content.filter(image => image._type === 'image'),
+])
 let categoryName = $derived(category.name)
 
 // The three most recent articles in this article's category, excluding this one.
@@ -104,14 +122,10 @@ const getRelatedArticles = async (
         {/if}
       </div>
       <!-- header image (in most cases) in article page -->
-      {#if headerMedia?.asset}
+      {#if headerLightboxImage}
         <div class="center w-full">
           <LightboxImage
-            media={{
-              ...headerMedia.asset,
-              alt: headerMediaAlt ?? '',
-              creditLine: headerMediaCreditLine,
-            }}
+            media={headerLightboxImage}
             figureClass="center mb-1 pb-1 sm:mb-4 sm:pb-4"
             figcaptionClass="p-3 pt-1 sm:p-1"
             width={1920}
@@ -184,6 +198,8 @@ const getRelatedArticles = async (
     {/if}
   </footer>
 </article>
+
+<LightboxController bind:this={lightboxController} images={lightboxImages} />
 
 <!--
   This div keeps the observer off the bottom edge of Centered's overflow-y-clip box. WebKit
