@@ -26,11 +26,14 @@ import type { RelatedArticlesTypeAResult } from '#lib/sanity/types.generated.ts'
 import { isAPIError, type APIError } from '#lib/types/index.ts'
 import LightboxImage from '#components/LightboxImage.svelte'
 import LightboxController from '#components/article/LightboxController.svelte'
-import { LIGHTBOX_CONTEXT, type OpenArticleLightbox } from '#components/article/lightboxContext'
+import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
 
 let { data }: PageProps = $props()
-let lightboxController: { openImage: OpenArticleLightbox } | undefined = $state()
-setContext<OpenArticleLightbox>(LIGHTBOX_CONTEXT, image => lightboxController?.openImage(image))
+const articleLightbox: ArticleLightboxContext = {
+  openImage: () => {},
+  registerThumbnail: () => () => {},
+}
+setContext<ArticleLightboxContext>(LIGHTBOX_CONTEXT, articleLightbox)
 let headerMedia = $derived(data.article.media)
 let headerMediaCreditLine = $derived(data.article.media?.asset?.creditLine)
 let headerMediaAlt = $derived(data.article.media?.alt)
@@ -104,6 +107,8 @@ const getRelatedArticles = async (
   return relatedArticles.filter(v => !recentTitles.includes(v.title))
 }
 </script>
+
+<LightboxController images={lightboxImages} />
 
 <article class="center relative m-1 min-h-screen w-full p-1 sm:max-w-5xl lg:m-2 lg:p-2">
   <header class="center">
@@ -198,8 +203,6 @@ const getRelatedArticles = async (
     {/if}
   </footer>
 </article>
-
-<LightboxController bind:this={lightboxController} images={lightboxImages} />
 
 <!--
   This div keeps the observer off the bottom edge of Centered's overflow-y-clip box. WebKit
