@@ -25,7 +25,7 @@ import type { LightboxImageAsset } from '#components/article/lightbox.types.ts'
 import { getContext } from 'svelte'
 import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
 
-type Props = {
+interface Props {
   images: LightboxImageAsset[]
 }
 
@@ -71,7 +71,7 @@ function getImageIndex(image: LightboxImageAsset) {
 
 function registerThumbnail(image: LightboxImageAsset, node: HTMLButtonElement) {
   const index = getImageIndex(image)
-  if (index < 0) return () => {}
+  if (index < 0) return
 
   thumbnailElements.set(index, node)
   return () => {

@@ -29,10 +29,7 @@ import LightboxController from '#components/article/LightboxController.svelte'
 import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
 
 let { data }: PageProps = $props()
-const articleLightbox: ArticleLightboxContext = {
-  openImage: () => {},
-  registerThumbnail: () => () => {},
-}
+const articleLightbox: ArticleLightboxContext = {}
 setContext<ArticleLightboxContext>(LIGHTBOX_CONTEXT, articleLightbox)
 let headerMedia = $derived(data.article.media)
 let headerMediaCreditLine = $derived(data.article.media?.asset?.creditLine)

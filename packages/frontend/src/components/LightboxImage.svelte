@@ -45,12 +45,12 @@ let {
 const lightbox = getContext<ArticleLightboxContext | undefined>(LIGHTBOX_CONTEXT)
 
 function registerThumbnail(node: HTMLButtonElement) {
-  const unregister = lightbox?.registerThumbnail(media, node)
+  const unregister = lightbox?.registerThumbnail?.(media, node)
   return { destroy: () => unregister?.() }
 }
 
 function openLightbox(): void {
-  if (clickable) lightbox?.openImage(media)
+  if (clickable) lightbox?.openImage?.(media)
 }
 </script>
 
