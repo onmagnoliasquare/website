@@ -109,8 +109,12 @@ async function showImage(index: number) {
 
   if (!articleImage.complete) {
     await new Promise<void>(resolve => {
-      articleImage.addEventListener('load', () => resolve(), { once: true })
-      articleImage.addEventListener('error', () => resolve(), { once: true })
+      articleImage.addEventListener('load', () => {
+        resolve()
+      }, { once: true })
+      articleImage.addEventListener('error', () => {
+        resolve()
+      }, { once: true })
     })
   }
 
