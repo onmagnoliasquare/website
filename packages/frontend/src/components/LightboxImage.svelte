@@ -18,7 +18,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.78);
 }
 </style>
 
@@ -34,10 +34,9 @@ http://localhost:5173/category/multimedia/created-by-cosmo-for-test
 import PhotoCaption from '#components/custom/PhotoCaption.svelte'
 import P from '#components/defaults/P.svelte'
 import Image from '#components/Image.svelte'
+import LightboxController from '#components/article/LightboxController.svelte'
 import type { SanityImageSource } from '@sanity/image-url'
 import type { SanityImageAsset, SanityImageDimensions } from '#lib/sanity/types.generated.ts'
-import ChevronLeft from '#components/icons/ChevronLeft.svelte'
-import ChevronRight from '#components/icons/ChevronRight.svelte'
 
 type ImageAsset = Pick<SanityImageAsset, '_id' | 'url'> & {
   metadata?: {
@@ -167,37 +166,28 @@ function handleBackdropClick(event: MouseEvent): void {
         width={width}
         height={height}
         loading="eager"
-        class="h-[80vh] w-[85vw]! object-contain" />
-      <button
-        type="button"
-        aria-label="Previous image"
-        class="absolute top-1/2 left-1 -translate-y-1/2 text-white">
-        <ChevronLeft />
-      </button>
-      <button
-        type="button"
-        aria-label="Next image"
-        class="absolute top-1/2 right-1 -translate-y-1/2 text-white">
-        <ChevronRight />
-      </button>
+        class="h-[78vh] w-[78vw]! object-contain" />
+      <LightboxController />
     </div>
-    {#if media.title}
-      <span class="font-bold">
-        {media.title}
-        <br />
-      </span>
-    {/if}
-    {#if media.description}
-      <span>
-        {media.description}
-        <br />
-      </span>
-    {/if}
-    {#if media.creditLine}
-      <span>
-        Photo by {media.creditLine}
-        <br />
-      </span>
-    {/if}
+    <div class="select-none">
+      {#if media.title}
+        <span class="font-bold">
+          {media.title}
+          <br />
+        </span>
+      {/if}
+      {#if media.description}
+        <span class="text-lg italic">
+          {media.description}
+          <br />
+        </span>
+      {/if}
+      {#if media.creditLine}
+        <span>
+          Photo by {media.creditLine}
+          <br />
+        </span>
+      {/if}
+    </div>
   </dialog>
 {/if}
