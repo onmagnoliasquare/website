@@ -6,11 +6,10 @@ hr.dotted {
 </style>
 
 <script lang="ts">
+import { setContext } from 'svelte'
 import type { PageProps } from './$types'
 import Tag from '#components/Tag.svelte'
 import Subtitle from '#components/defaults/Subtitle.svelte'
-import PhotoCaption from '#components/custom/PhotoCaption.svelte'
-import Image from '#components/Image.svelte'
 import ByLine from '#components/article/ByLine.svelte'
 import DateLine from '#components/article/DateLine.svelte'
 import ArticleContent from '#components/article/ArticleContent.svelte'
@@ -25,9 +24,13 @@ import { dev } from '$app/env'
 import type { ArticleQueryResult, CategoryPageInitialArticles } from '#lib/sanity/types.ts'
 import type { RelatedArticlesTypeAResult } from '#lib/sanity/types.generated.ts'
 import { isAPIError, type APIError } from '#lib/types/index.ts'
-import type { SanityImageSource } from '@sanity/image-url'
+import LightboxImage from '#components/LightboxImage.svelte'
+import LightboxController from '#components/article/LightboxController.svelte'
+import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
 
 let { data }: PageProps = $props()
+const articleLightbox: ArticleLightboxContext = {}
+setContext<ArticleLightboxContext>(LIGHTBOX_CONTEXT, articleLightbox)
 let headerMedia = $derived(data.article.media)
 let headerMediaCreditLine = $derived(data.article.media?.asset?.creditLine)
 let headerMediaAlt = $derived(data.article.media?.alt)
@@ -43,6 +46,19 @@ let series = $derived(data.article.series)
 let category = $derived(data.article.category)
 let updatedDate = $derived(data.article.updatedDate)
 let content = $derived(data.article.content)
+let headerLightboxImage = $derived(
+  headerMedia?.asset
+    ? {
+        ...headerMedia.asset,
+        alt: headerMediaAlt ?? '',
+        creditLine: headerMediaCreditLine,
+      }
+    : undefined
+)
+let lightboxImages = $derived([
+  ...(headerLightboxImage ? [headerLightboxImage] : []),
+  ...content.filter(image => image._type === 'image'),
+])
 let categoryName = $derived(category.name)
 
 // The three most recent articles in this article's category, excluding this one.
@@ -89,6 +105,8 @@ const getRelatedArticles = async (
 }
 </script>
 
+<LightboxController images={lightboxImages} />
+
 <article class="center relative m-1 min-h-screen w-full p-1 sm:max-w-5xl lg:m-2 lg:p-2">
   <header class="center">
     <div class="flex flex-col-reverse sm:flex-col">
@@ -105,30 +123,21 @@ const getRelatedArticles = async (
           </div>
         {/if}
       </div>
-      {#if headerMedia}
+      <!-- header image (in most cases) in article page -->
+      {#if headerLightboxImage}
         <div class="center w-full">
-          <figure class="center mb-1 pb-1 sm:mb-4 sm:pb-4">
-            <div class="mb-2">
-              <Image
-                media={headerMedia.asset as SanityImageSource}
-                alt={headerMediaAlt}
-                width={1920}
-                height={1080}
-                priority={true}
-                blurHash={headerMedia.asset?.metadata?.blurHash}
-                loading="eager" />
-            </div>
-            {#if headerMediaCreditLine}
-              <figcaption class="p-3 pt-1 sm:p-1">
-                <PhotoCaption>
-                  {headerMediaCreditLine}
-                </PhotoCaption>
-              </figcaption>
-            {/if}
-          </figure>
+          <LightboxImage
+            media={headerLightboxImage}
+            figureClass="center mb-1 pb-1 sm:mb-4 sm:pb-4"
+            figcaptionClass="p-3 pt-1 sm:p-1"
+            width={1920}
+            height={1080}
+            priority={true}
+            loading="eager" />
         </div>
       {/if}
     </div>
+
     <div class="mb-4 flex flex-col p-2 sm:ml-4 sm:pl-4">
       <div class="align-center flex flex-row items-baseline pb-1">
         <ByLine authors={authors} />&nbsp;
