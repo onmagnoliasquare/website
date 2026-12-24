@@ -19,8 +19,6 @@ dialog::backdrop {
 <script lang="ts">
 import ChevronLeft from '#components/icons/ChevronLeft.svelte'
 import ChevronRight from '#components/icons/ChevronRight.svelte'
-import Image from '#components/Image.svelte'
-import type { SanityImageSource } from '@sanity/image-url'
 import type { LightboxImageAsset } from '#components/article/lightbox.types.ts'
 import { getContext } from 'svelte'
 import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
@@ -34,7 +32,9 @@ const articleLightbox = getContext<ArticleLightboxContext>(LIGHTBOX_CONTEXT)
 let currentIndex = $state(0)
 let isOpen = $state(false)
 let currentImage = $derived(images[currentIndex])
-let thumbnailElements = new Map<number, HTMLButtonElement>()
+let currentImageSource = $state('')
+let imageRequestId = 0
+let articleImageElements = new Map<number, HTMLButtonElement>()
 let previousBodyOverflow = ''
 
 function lightbox(node: HTMLDialogElement): { destroy: () => void } {
@@ -69,38 +69,64 @@ function getImageIndex(image: LightboxImageAsset) {
   return indexByKey >= 0 ? indexByKey : indexByReference >= 0 ? indexByReference : indexById
 }
 
-function registerThumbnail(image: LightboxImageAsset, node: HTMLButtonElement) {
+function registerArticleImage(image: LightboxImageAsset, node: HTMLButtonElement) {
   const index = getImageIndex(image)
   if (index < 0) return
 
-  thumbnailElements.set(index, node)
+  articleImageElements.set(index, node)
   return () => {
-    if (thumbnailElements.get(index) === node) thumbnailElements.delete(index)
+    if (articleImageElements.get(index) === node) articleImageElements.delete(index)
   }
 }
 
 articleLightbox.openImage = openImage
-articleLightbox.registerThumbnail = registerThumbnail
+articleLightbox.registerArticleImage = registerArticleImage
 
-function scrollToThumbnail(index: number) {
-  const thumbnail = thumbnailElements.get(index)
-  if (!thumbnail) return
+function scrollToArticleImage(index: number) {
+  const articleImage = articleImageElements.get(index)
+  if (!articleImage) return undefined
 
   const lockedOverflow = document.body.style.overflow
   document.body.style.overflow = previousBodyOverflow
-  thumbnail.scrollIntoView({ behavior: 'instant', block: 'center' })
+  articleImage.scrollIntoView({ behavior: 'instant', block: 'center' })
   requestAnimationFrame(() => {
     if (isOpen) document.body.style.overflow = lockedOverflow
   })
+
+  return articleImage.querySelector('img') ?? undefined
+}
+
+async function showImage(index: number) {
+  const requestId = ++imageRequestId
+  currentIndex = index
+  currentImageSource = ''
+
+  const articleImage = scrollToArticleImage(index)
+  if (!articleImage) return
+
+  articleImage.loading = 'eager'
+  articleImage.fetchPriority = 'high'
+
+  if (!articleImage.complete) {
+    await new Promise<void>(resolve => {
+      articleImage.addEventListener('load', () => resolve(), { once: true })
+      articleImage.addEventListener('error', () => resolve(), { once: true })
+    })
+  }
+
+  if (!articleImage.naturalWidth) return
+  await articleImage.decode().catch(() => undefined)
+  if (requestId !== imageRequestId || !isOpen) return
+
+  currentImageSource = articleImage.currentSrc || articleImage.src
 }
 
 function openImage(image: LightboxImageAsset) {
   const index = getImageIndex(image)
   if (index < 0) return
 
-  currentIndex = index
   isOpen = true
-  scrollToThumbnail(index)
+  void showImage(index)
 }
 
 function handleDialogClick(event: MouseEvent) {
@@ -112,14 +138,12 @@ function handleDialogClick(event: MouseEvent) {
 
 function prevImage() {
   if (!images.length) return
-  currentIndex = (currentIndex - 1 + images.length) % images.length
-  scrollToThumbnail(currentIndex)
+  void showImage((currentIndex - 1 + images.length) % images.length)
 }
 
 function nextImage() {
   if (!images.length) return
-  currentIndex = (currentIndex + 1) % images.length
-  scrollToThumbnail(currentIndex)
+  void showImage((currentIndex + 1) % images.length)
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -154,13 +178,14 @@ function handleKeydown(event: KeyboardEvent) {
       </button>
     </form>
     <div class="relative flex h-[80vh] w-[95vw] items-center justify-center">
-      <Image
-        media={currentImage as SanityImageSource}
-        alt={currentImage.alt}
-        width={currentImage.metadata?.dimensions?.width ?? 1920}
-        height={currentImage.metadata?.dimensions?.height ?? 1080}
-        loading="eager"
-        class="h-[78vh] w-[78vw]! object-contain outline-none select-none focus:outline-none focus-visible:outline-none" />
+      {#if currentImageSource}
+        <img
+          src={currentImageSource}
+          alt={currentImage.alt}
+          class="h-[78vh] w-[78vw]! object-contain outline-none select-none focus:outline-none focus-visible:outline-none" />
+      {:else}
+        <span class="text-white" role="status">Loading image…</span>
+      {/if}
       <button
         onclick={prevImage}
         type="button"

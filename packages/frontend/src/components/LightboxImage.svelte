@@ -44,8 +44,8 @@ let {
 
 const lightbox = getContext<ArticleLightboxContext | undefined>(LIGHTBOX_CONTEXT)
 
-function registerThumbnail(node: HTMLButtonElement) {
-  const unregister = lightbox?.registerThumbnail?.(media, node)
+function registerArticleImage(node: HTMLButtonElement) {
+  const unregister = lightbox?.registerArticleImage?.(media, node)
   return { destroy: () => unregister?.() }
 }
 
@@ -90,7 +90,7 @@ function openLightbox(): void {
 {#if clickable}
   <button
     type="button"
-    use:registerThumbnail
+    use:registerArticleImage
     class="w-full text-left outline-none focus:outline-none focus-visible:outline-none"
     onclick={openLightbox}>
     {@render figureContent()}
