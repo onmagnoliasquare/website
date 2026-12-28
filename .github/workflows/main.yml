@@ -1,92 +1,92 @@
 # Main development workflow.
 
-name: 'Dev'
+name: "Dev"
 
 on:
   push:
-    branches: ['dev']
+    branches: ["dev"]
     paths-ignore:
       # Ignore changes in documentation.
-      - '**/*.md'
+      - "**/*.md"
 
       # Ignore changes in root directory.
-      - '.gitattributes'
-      - '.gitignore'
-      - '.markdownlint.json'
-      - '.yarnrc.yml'
-      - 'LICENSE'
-      - '.yarn'
-      - '.vscode'
-      - '.prettierignore'
-      - '.prettierrc'
-      - 'LICENSE'
-      - 'tsconfig.json'
-      - 'eslint.config.mjs'
-      - '.editorconfig'
+      - ".gitattributes"
+      - ".gitignore"
+      - ".markdownlint.json"
+      - ".yarnrc.yml"
+      - "LICENSE"
+      - ".yarn"
+      - ".vscode"
+      - ".prettierignore"
+      - ".prettierrc"
+      - "LICENSE"
+      - "tsconfig.json"
+      - "eslint.config.mjs"
+      - ".editorconfig"
       # This will ignore svelte.config.js
-      - '**/*.config.js'
-      - '**/*.config.mjs'
-      - '**/*.config.cjs'
+      - "**/*.config.js"
+      - "**/*.config.mjs"
+      - "**/*.config.cjs"
 
       # Ignore changes in .github directory.
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/pull_request_template.*'
-      - '.github/dependabot.yml'
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.*"
+      - ".github/dependabot.yml"
 
       # We do in fact want to see direct changes to CI, to check if everything is working. So we'll count this in.
       # - ".github/actions/**"
 
       # Ignore build related files.
-      - '.env.example'
+      - ".env.example"
 
       # Ignore frontend package specific paths.
-      - 'packages/frontend/static/**'
-      - 'packages/frontend/.prettierrc'
+      - "packages/frontend/static/**"
+      - "packages/frontend/.prettierrc"
 
       # Ignore cms package specific paths.
-      - 'packages/cms/static/**'
+      - "packages/cms/static/**"
   pull_request:
-    branches: ['dev']
+    branches: ["dev"]
     paths-ignore:
       # Ignore changes in documentation.
-      - '**/*.md'
+      - "**/*.md"
 
       # Ignore changes in root directory.
-      - '.gitattributes'
-      - '.gitignore'
-      - '.markdownlint.json'
-      - '.yarnrc.yml'
-      - 'LICENSE'
-      - '.yarn'
-      - '.vscode'
-      - '.prettierignore'
-      - '.prettierrc'
-      - 'LICENSE'
-      - 'tsconfig.json'
-      - 'eslint.config.mjs'
-      - '.editorconfig'
+      - ".gitattributes"
+      - ".gitignore"
+      - ".markdownlint.json"
+      - ".yarnrc.yml"
+      - "LICENSE"
+      - ".yarn"
+      - ".vscode"
+      - ".prettierignore"
+      - ".prettierrc"
+      - "LICENSE"
+      - "tsconfig.json"
+      - "eslint.config.mjs"
+      - ".editorconfig"
       # This will ignore svelte.config.js
-      - '**/*.config.js'
-      - '**/*.config.mjs'
-      - '**/*.config.cjs'
+      - "**/*.config.js"
+      - "**/*.config.mjs"
+      - "**/*.config.cjs"
 
       # Ignore changes in .github directory.
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/pull_request_template.*'
-      - '.github/dependabot.yml'
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.*"
+      - ".github/dependabot.yml"
 
       # We do in fact want to see direct changes to CI, to check if everything is working. So we'll count this in.
       # - ".github/actions/**"
 
       # Ignore build related files.
-      - '.env.example'
+      - ".env.example"
 
       # Ignore frontend package specific paths.
-      - 'packages/frontend/static/**'
-      - 'packages/frontend/.prettierrc'
+      - "packages/frontend/static/**"
+      - "packages/frontend/.prettierrc"
 
       # Ignore cms package specific paths.
-      - 'packages/cms/static/**'
+      - "packages/cms/static/**"
   merge_group:
 
 concurrency:
@@ -140,7 +140,7 @@ jobs:
     if: ${{ (needs.changes.outputs.cms == 'true' || needs.changes.outputs.frontend == 'true') || needs.changes.outputs.ci == 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
 
       # Run this BEFORE Eslint, since `check` generates a tsconfig.
@@ -151,7 +151,7 @@ jobs:
       - name: Frontend linting
         if: ${{ needs.changes.outputs.frontend == 'true' || needs.changes.outputs.ci == 'true' }}
         env:
-          NODE_OPTIONS: '--max-old-space-size=8192'
+          NODE_OPTIONS: "--max-old-space-size=8192"
         run: yarn workspace frontend lint
 
       - name: Build frontend for development
@@ -186,7 +186,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
       - name: Restore build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
@@ -214,7 +214,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
       - name: Restore build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
@@ -242,7 +242,7 @@ jobs:
         shardTotal: [4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
       - name: Restore build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
@@ -281,7 +281,7 @@ jobs:
         shardTotal: [4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
       - name: Restore build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
@@ -320,7 +320,7 @@ jobs:
         shardTotal: [4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
       - name: Restore build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
@@ -358,7 +358,7 @@ jobs:
       SANITY_DEVELOPER_TOKEN: ${{ secrets.SANITY_DEVELOPER_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
       - name: Restore build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
@@ -396,7 +396,7 @@ jobs:
         suite: [integration, functional, e2e]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
 
       - name: Download ${{ matrix.suite }} blob reports
@@ -429,7 +429,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: 'Setup Node.js with Yarn'
+      - name: "Setup Node.js with Yarn"
         uses: ./.github/actions/setup-node
 
       - name: Build frontend for staging
@@ -442,12 +442,10 @@ jobs:
 
       - name: Deploy frontend to Cloudflare Workers (staging)
         if: ${{ needs.changes.outputs.frontend == 'true' }}
-        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # ratchet:cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: 'packages/frontend'
-          command: deploy --env staging
+        run: yarn workspace frontend ci:deploy:staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
           # - name: Deploy cms to Cloudflare Workers (staging)
           #   if: ${{ needs.changes.outputs.cms == 'true' }}
@@ -462,18 +460,18 @@ jobs:
     name: All Green
     if: always()
     runs-on: ubuntu-${{ vars.RUNNER_VERSION }}
-    needs: [changes, build, test-unit, test-comp, test-int, test-func, test-e2e, merge-reports, deploy-staging]
+    needs:
+      [
+        changes,
+        build,
+        test-unit,
+        test-comp,
+        test-int,
+        test-func,
+        test-e2e,
+        merge-reports,
+        deploy-staging,
+      ]
     steps:
       - if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
         run: exit 1
-
-
-
-
-
-
-
-
-
-
-
