@@ -25,7 +25,8 @@ const loadMoreArticles = async (): Promise<void> => {
   const req = await fetch(
     `/api/category/${slug}/articles?lastId=${currLastId}&lastDate=${currLastDate}`
   )
-  const newArticles: CategoryPagePaginateArticles | APIError = await req.json()
+  const newArticles: CategoryPagePaginateArticles | APIError = (await req.json()) as
+    CategoryPagePaginateArticles | APIError
   if (isAPIError(newArticles)) {
     return
   }

@@ -1,10 +1,7 @@
-import { cleanup, render } from '@testing-library/svelte/svelte5'
+import { cleanup, render, waitFor } from '@testing-library/svelte/svelte5'
 import { vi, test, it, expect, afterEach, describe } from 'vitest'
 import { userEvent } from '@testing-library/user-event'
 import InputBar from '#components/general/input/InputBar.svelte'
-import { fakePromiseResolve } from '#lib/helpers/testing.ts'
-
-const timeout = 500
 
 afterEach(() => {
   vi.useRealTimers()
@@ -69,11 +66,14 @@ describe('behavior and functionality', () => {
     expect(component).toHaveValue('second query')
   })
 
+  // These two hold the action's promise open and settle it by hand instead of faking
+  // `setTimeout`. Under jsdom 31, faking `setTimeout` also freezes `requestAnimationFrame`,
+  // so Svelte's async-mode `tick()`, which testing-library awaits after every user-event
+  // call, never resolves and the test hangs.
   it('should be disabled when awaiting', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout'] })
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { getByPlaceholderText } = newInputBar(_ => fakePromiseResolve(timeout))
+    const { promise, resolve } = Promise.withResolvers<undefined>()
+    const user = userEvent.setup()
+    const { getByPlaceholderText } = newInputBar(() => promise)
     const component = getByPlaceholderText('Search...')
 
     expect(component).toBeTruthy()
@@ -84,15 +84,13 @@ describe('behavior and functionality', () => {
 
     expect(component).toBeDisabled()
 
-    await vi.advanceTimersByTimeAsync(timeout)
+    resolve(undefined)
   })
 
   it('should be be enabled when awaiting is done', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout'] })
-
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { getByPlaceholderText } = newInputBar(_ => fakePromiseResolve(timeout))
+    const { promise, resolve } = Promise.withResolvers<undefined>()
+    const user = userEvent.setup()
+    const { getByPlaceholderText } = newInputBar(() => promise)
     const component = getByPlaceholderText('Search...')
 
     expect(component).toBeTruthy()
@@ -103,9 +101,11 @@ describe('behavior and functionality', () => {
 
     expect(component).toBeDisabled()
 
-    await vi.advanceTimersByTimeAsync(timeout)
+    resolve(undefined)
 
-    expect(component).not.toBeDisabled()
+    await waitFor(() => {
+      expect(component).not.toBeDisabled()
+    })
   })
 })
 

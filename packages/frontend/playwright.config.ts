@@ -1,6 +1,6 @@
 import { devices, defineConfig } from '@playwright/test'
 
-const localPreviewURL = 'http://localhost:8787'
+const localPreviewURL = 'http://localhost:8788'
 const localDevURL = 'http://localhost:5173'
 
 export default defineConfig({
@@ -108,7 +108,7 @@ export default defineConfig({
   webServer: {
     // There is an assumption here for the CI environment. The assumption is that the preview build
     // has already been built, which is why there is no `yarn workspace frontend build` invocation.
-    command: process.env.CI ? 'yarn workspace frontend preview --port 8787' : 'yarn dev:front',
+    command: process.env.CI ? 'yarn workspace frontend preview --port 8788' : 'yarn dev:front',
 
     // URL must use 'localhost'!!! Otherwise, playwright
     // will boot the server but hang in the process.

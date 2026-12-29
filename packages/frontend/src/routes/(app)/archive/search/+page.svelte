@@ -87,15 +87,8 @@ beforeNavigate(({ shallow, type }) => {
       class="center my-4 min-h-dvh w-full max-w-5xl gap-4 space-y-4 px-2"
       role="region"
       aria-live="polite">
-      {#await data.resultsMixed}
-        <div class="ml-2">
-          <Loading>
-            <P>
-              Searching for <span class="italic">“{searchQuery}”</span>
-            </P>
-          </Loading>
-        </div>
-      {:then firstPage}
+      <svelte:boundary>
+        {const firstPage = $derived(await data.resultsMixed)}
         {#key searched}
           <div class="flex grid-cols-5 flex-col md:grid">
             <div class="col-span-3 col-start-1">
@@ -103,9 +96,20 @@ beforeNavigate(({ shallow, type }) => {
             </div>
           </div>
         {/key}
-      {:catch}
-        <P>Could not load results. Try again.</P>
-      {/await}
+        {#snippet pending()}
+          <div class="ml-2">
+            <Loading>
+              <P>
+                Searching for <span class="italic">“{searchQuery}”</span>
+              </P>
+            </Loading>
+          </div>
+        {/snippet}
+        {#snippet failed(error)}
+          {$inspect(error)}
+          <P>Could not load results. Try again.</P>
+        {/snippet}
+      </svelte:boundary>
     </div>
   </div>
 {/if}

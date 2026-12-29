@@ -15,7 +15,8 @@ export const load: PageServerLoad = (async event => {
 
   try {
     const memberReq = await event.fetch(`/api/members/${name}`)
-    const member: MemberPageQuery | APIError = await memberReq.json()
+    const member: MemberPageQuery | APIError = (await memberReq.json()) as
+      MemberPageQuery | APIError
     if (isAPIError(member)) {
       error(404, 'Member not found')
     }
@@ -23,7 +24,8 @@ export const load: PageServerLoad = (async event => {
     // Attempt to retrieve the member's articles.
     const articleReq = await event.fetch(`/api/members/${name}/articles`)
 
-    const articlesRes: SingleMemberAllArticles | APIError = await articleReq.json()
+    const articlesRes: SingleMemberAllArticles | APIError = (await articleReq.json()) as
+      SingleMemberAllArticles | APIError
     const articles: SingleMemberAllArticles = isAPIError(articlesRes) ? [] : articlesRes
     const { title, description } = getMetaTags(
       createSiteTitle(site.name, `About ${member.name}`),
