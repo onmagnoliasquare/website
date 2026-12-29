@@ -1,7 +1,7 @@
 # modified from https://github.com/akirak/flake-templates/blob/master/node-typescript/flake.nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     flake-utils.url = "github:numtide/flake-utils";
   };
   outputs =
