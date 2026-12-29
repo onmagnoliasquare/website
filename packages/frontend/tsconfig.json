@@ -1,20 +1,33 @@
 {
-  "extends": ["$app/tsconfig"],
+  "extends": [
+    "$app/tsconfig"
+  ],
   "compilerOptions": {
     "sourceMap": true,
     "strict": true,
     "module": "preserve",
     "noUnusedLocals": true,
-    "types": ["$app/types", "@testing-library/jest-dom", "vitest/globals"]
+    "types": [
+      "$app/types",
+      "@testing-library/jest-dom",
+      "vitest/globals"
+    ]
   },
-  "include": ["./**/*", "../../../eslint.config.mjs", "../../../lint-staged.config.mjs"],
+  "include": [
+    "./**/*",
+    "../../../eslint.config.mjs",
+    "../../../lint-staged.config.mjs",
+    "cloudflare.config.ts",
+    ".cloudflare/types"
+  ],
   "exclude": [
     "node_modules/**/*",
     ".vscode/",
     "dist/",
     "coverage/",
     ".wrangler/",
-    ".cloudflare/",
+    ".cloudflare/output",
+    ".cloudflare/state",
     "test-results/",
     "playwright-report/"
   ]

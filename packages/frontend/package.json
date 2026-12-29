@@ -8,7 +8,7 @@
     "build:development": "vite build --mode development",
     "build:staging": "vite build --mode staging",
     "build:production": "vite build --mode production",
-    "preview": "cf dev",
+    "preview": "vite preview",
     "deploy:dev": "cf deploy --env dev",
     "deploy:staging": "cf deploy --env staging",
     "ci:deploy:staging": "cf deploy --env staging --prebuilt",
