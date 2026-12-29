@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import Button from '#components/general/Button.svelte'
-import { cleanup, render } from '@testing-library/svelte/svelte5'
+import { cleanup, render, waitFor } from '@testing-library/svelte/svelte5'
 import { userEvent } from '@testing-library/user-event'
 import { createRawSnippet } from 'svelte'
 import { vi, test, it, expect, afterEach, describe } from 'vitest'
@@ -10,10 +10,10 @@ import { fakePromiseResolve } from '#lib/helpers/testing.ts'
 const buttonTitle = 'fun button'
 
 /**
- * An `onclick` delay long enough that it cannot resolve before the assertions
- * run.
+ * An `onclick` whose delay is long enough that it cannot resolve before the
+ * assertions run.
  */
-const neverWithinTheTest = 10_000
+const neverWithinTheTest = () => fakePromiseResolve(10_000)
 
 afterEach(() => {
   vi.useRealTimers()
@@ -59,14 +59,14 @@ describe('disabled functionality', () => {
 })
 
 test('not disabled after clicked and promise resolution', async () => {
-  // See: https://www.jeffryhouser.com/index.cfm/2025/9/30/How-to-Unit-Test-a-Flowbite-Svelte-Modal-with-Vitest-with-Mock-Timers
+  // Holds the onclick promise open and settles it by hand instead of faking
+  // `setTimeout`. Under jsdom 31, faking `setTimeout` also freezes
+  // `requestAnimationFrame`, so Svelte's async-mode `tick()`, which testing-library
+  // awaits after every user-event call, never resolves and the test hangs.
+  const { promise, resolve } = Promise.withResolvers<undefined>()
+  const user = userEvent.setup()
 
-  const timeout = 500
-  vi.useFakeTimers({ toFake: ['setTimeout'] })
-
-  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-
-  const { getByTitle } = newButton(buttonTitle, timeout)
+  const { getByTitle } = newButton(buttonTitle, () => promise)
   const component = getByTitle('fun button')
 
   expect(component).toBeTruthy()
@@ -74,20 +74,24 @@ test('not disabled after clicked and promise resolution', async () => {
   expect(component).not.toBeDisabled()
 
   await user.click(component)
-  // Internally, stuff inside advances asynchronously.
-  await vi.advanceTimersByTimeAsync(timeout)
 
-  expect(component).not.toBeDisabled()
+  expect(component).toBeDisabled()
+
+  resolve(undefined)
+
+  await waitFor(() => {
+    expect(component).not.toBeDisabled()
+  })
 })
 
-function newButton(title: string, delay: number) {
+function newButton(title: string, onclick: () => Promise<void>) {
   return render(Button, {
     children: createRawSnippet(() => {
       return {
         render: () => `<span>Click me</span>`,
       }
     }),
-    onclick: () => fakePromiseResolve(delay),
+    onclick,
     type: 'button',
     title,
   })
