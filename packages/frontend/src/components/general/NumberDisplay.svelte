@@ -25,7 +25,7 @@ const rng = (): number =>
 let intervalId = $state<number | null>(null)
 
 $effect(() => {
-  if (num) {
+  if (num && intervalId) {
     clearInterval(intervalId)
     intervalId = null
   } else {
