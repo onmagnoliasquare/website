@@ -33,7 +33,7 @@ let pressed = $state(false)
   }}
   disabled={pressed}>
   <span class="relative">
-    <span class="block" class:opacity-0={pressed}>
+    <span class={['block', pressed ? 'opacity-0' : 'opacity-100']}>
       {@render children?.()}
     </span>
     {#if pressed}

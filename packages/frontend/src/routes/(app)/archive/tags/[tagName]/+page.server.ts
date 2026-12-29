@@ -12,13 +12,13 @@ export const load: PageServerLoad = (async event => {
 
   try {
     const req = await event.fetch(`/api/tag/${tagName}`)
-    const tagPage: TagPage | APIError = await req.json()
+    const tagPage: TagPage | APIError = (await req.json()) as TagPage | APIError
     if (isAPIError(tagPage)) {
       error(404, 'Tag not found')
     }
 
     const articlesReq = await event.fetch(`/api/tag/${tagName}/articles`)
-    const articles: TagPageInitialArticles = await articlesReq.json()
+    const articles: TagPageInitialArticles = (await articlesReq.json()) as TagPageInitialArticles
     const { title, description } = getMetaTags(
       createSiteTitle(site.title, `#${tagName}`),
       `Browse the #${tagPage.name} archives at ${site.name}.`,

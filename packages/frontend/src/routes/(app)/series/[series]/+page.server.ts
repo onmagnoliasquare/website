@@ -13,7 +13,7 @@ export const load: PageServerLoad = (async event => {
 
   try {
     const req = await event.fetch(`/api/series/${series}`)
-    const seriesPage: SeriesPage | APIError = await req.json()
+    const seriesPage: SeriesPage | APIError = (await req.json()) as SeriesPage | APIError
     if (isAPIError(seriesPage)) {
       error(404, 'Series not found')
     }
@@ -21,7 +21,8 @@ export const load: PageServerLoad = (async event => {
     if (series) {
       // Get articles from the series.
       const req = await event.fetch(`/api/series/${series}/articles`)
-      const articles: SeriesPageInitialArticles | APIError = await req.json()
+      const articles: SeriesPageInitialArticles | APIError = (await req.json()) as
+        SeriesPageInitialArticles | APIError
       if (isAPIError(articles)) {
         error(500, 'Something went wrong')
       }

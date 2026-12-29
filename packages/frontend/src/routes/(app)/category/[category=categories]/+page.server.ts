@@ -11,13 +11,14 @@ export const load: PageServerLoad = (async (event: PageServerLoadEvent) => {
 
   try {
     const initCatReq = await event.fetch(`/api/category/${categoryPathValue}`)
-    const category: CategoryPage | APIError = await initCatReq.json()
+    const category: CategoryPage | APIError = (await initCatReq.json()) as CategoryPage | APIError
     if (isAPIError(category)) {
       error(404, 'Category not found')
     }
 
     const initArticlesReq = await event.fetch(`/api/category/${categoryPathValue}/articles`)
-    const articles: CategoryPageInitialArticles | APIError = await initArticlesReq.json()
+    const articles: CategoryPageInitialArticles | APIError = (await initArticlesReq.json()) as
+      CategoryPageInitialArticles | APIError
     if (isAPIError(articles)) {
       error(500, 'Failed to get category')
     }

@@ -21,7 +21,7 @@ export default defineConfig([
   globalIgnores([
     './src/lib/sanity/types.generated.ts',
     'worker-configuration.d.ts',
-    '.cloudflare/types/index.d.ts',
+    '.cloudflare/**/*',
   ]),
   // Other config for non-Svelte files
   ts.configs.strictTypeChecked,

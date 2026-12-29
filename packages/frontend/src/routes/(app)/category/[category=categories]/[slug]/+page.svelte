@@ -50,7 +50,8 @@ const getRecentArticles = async (
   article: ArticleQueryResult
 ): Promise<CategoryPageInitialArticles> => {
   const req = await fetch(`/api/category/${article.category.slug}/articles`)
-  const articles: CategoryPageInitialArticles | APIError = await req.json()
+  const articles: CategoryPageInitialArticles | APIError = (await req.json()) as
+    CategoryPageInitialArticles | APIError
   if (isAPIError(articles)) {
     throw new Error(articles.error)
   }
@@ -68,7 +69,8 @@ const getRelatedArticles = async (
   try {
     const params = new URLSearchParams({ category: article.category.slug, slug: article.slug })
     const req = await fetch(`/api/article/related?${params}`)
-    const articles: RelatedArticlesTypeAResult | APIError = await req.json()
+    const articles: RelatedArticlesTypeAResult | APIError = (await req.json()) as
+      RelatedArticlesTypeAResult | APIError
     if (isAPIError(articles)) {
       throw new Error(articles.error)
     }
@@ -199,7 +201,7 @@ const getRelatedArticles = async (
 -->
 <div class="pb-4 sm:pb-0">
   <GeneralObserver disable_observer={false} dataTestId="aside-observer">
-    {@const recentArticles = getRecentArticles(data.article)}
+    {const recentArticles = $derived(getRecentArticles(data.article))}
     <aside>
       <h2 class="p-4 font-display text-lg font-bold sm:pl-8">Related Articles</h2>
       <div class="flex grid-cols-6 flex-col sm:grid sm:gap-2">
@@ -211,7 +213,7 @@ const getRelatedArticles = async (
               </Loading>
             </div>
           {:then ra}
-            {@const relatedArticles = ra.filter(a => a.title !== data.article.title)}
+            {const relatedArticles = $derived(ra.filter(a => a.title !== data.article.title))}
             <ol class="p-2">
               {#each relatedArticles as r (r._id)}
                 <li class="p-2 text-sm sm:p-2 sm:pb-6 sm:text-base">

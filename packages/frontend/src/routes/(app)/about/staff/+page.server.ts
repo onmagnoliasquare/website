@@ -11,7 +11,7 @@ import { dev } from '$app/env'
 export const load: PageServerLoad = (async (event: ServerLoadEvent) => {
   try {
     const req = await event.fetch('/api/members')
-    const members: AllMembers = await req.json()
+    const members: AllMembers = (await req.json()) as AllMembers
     const ogTitle = createSiteTitle(site.name, 'Staff')
     const ogDescription = `Staff and contributors at ${site.name}.`
 

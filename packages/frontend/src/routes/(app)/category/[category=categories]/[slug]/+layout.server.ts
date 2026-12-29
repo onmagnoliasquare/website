@@ -9,7 +9,8 @@ export const load: LayoutServerLoad = (async (event: LayoutServerLoadEvent) => {
 
   try {
     const req = await event.fetch(`/api/article?category=${category}&slug=${slug}`)
-    const article: ArticleQueryResult | APIError = await req.json()
+    const article: ArticleQueryResult | APIError = (await req.json()) as
+      ArticleQueryResult | APIError
     if (isAPIError(article)) {
       error(404, 'Article not found 🔍')
     }

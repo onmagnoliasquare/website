@@ -25,8 +25,10 @@ const rng = (): number =>
 let intervalId = $state<number | null>(null)
 
 $effect(() => {
-  if (num && intervalId) {
-    clearInterval(intervalId)
+  if (num) {
+    // We'll assert that there will be an intervalId for sure when `num` is set.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    clearInterval(intervalId!)
     intervalId = null
   } else {
     intervalId = rng()
