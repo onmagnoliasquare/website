@@ -21,7 +21,10 @@ import ChevronLeft from '#components/icons/ChevronLeft.svelte'
 import ChevronRight from '#components/icons/ChevronRight.svelte'
 import type { LightboxImageAsset } from '#components/article/lightbox.types.ts'
 import { getContext } from 'svelte'
-import { LIGHTBOX_CONTEXT, type ArticleLightboxContext } from '#components/article/lightboxContext.ts'
+import {
+  LIGHTBOX_CONTEXT,
+  type ArticleLightboxContext,
+} from '#components/article/lightboxContext.ts'
 
 interface Props {
   images: LightboxImageAsset[]
@@ -109,12 +112,20 @@ async function showImage(index: number) {
 
   if (!articleImage.complete) {
     await new Promise<void>(resolve => {
-      articleImage.addEventListener('load', () => {
-        resolve()
-      }, { once: true })
-      articleImage.addEventListener('error', () => {
-        resolve()
-      }, { once: true })
+      articleImage.addEventListener(
+        'load',
+        () => {
+          resolve()
+        },
+        { once: true }
+      )
+      articleImage.addEventListener(
+        'error',
+        () => {
+          resolve()
+        },
+        { once: true }
+      )
     })
   }
 
@@ -141,12 +152,12 @@ function handleDialogClick(event: MouseEvent) {
 }
 
 function prevImage() {
-  if (!images.length) return
+  if (!images.length || images.length <= 1) return
   void showImage((currentIndex - 1 + images.length) % images.length)
 }
 
 function nextImage() {
-  if (!images.length) return
+  if (!images.length || images.length <= 1) return
   void showImage((currentIndex + 1) % images.length)
 }
 
