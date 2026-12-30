@@ -38,7 +38,7 @@ let {
   media,
   format = 'webp',
   crop = 'entropy',
-  fit = 'max',
+  fit = 'crop',
   quality = 50,
   width,
   height = 1080,
@@ -61,6 +61,7 @@ let ImageBuilder: ImageUrlBuilder = $derived.by(() =>
   layout="constrained"
   class={className}
   aspectRatio={aspectRatio ?? width / height}
+  crop={crop}
   width={width}
   priority={priority}
   loading={loading}
