@@ -127,6 +127,7 @@ jobs:
 
   build:
     name: Build artifacts
+    timeout-minutes: 30
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
     needs: [changes]
     environment: development
@@ -176,6 +177,7 @@ jobs:
 
   test-unit:
     name: Unit tests
+    timeout-minutes: 30
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
     needs: [changes, build]
     if: ${{ github.event_name == 'pull_request' }}
@@ -204,6 +206,7 @@ jobs:
 
   test-comp:
     name: Component tests
+    timeout-minutes: 30
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
     needs: [changes, build]
     if: ${{ github.event_name == 'pull_request' }}
@@ -228,6 +231,7 @@ jobs:
 
   test-int:
     name: Integration tests
+    timeout-minutes: 30
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
     if: ${{ needs.changes.outputs.frontend == 'true' && github.event_name == 'pull_request' }}
     needs: [changes, build]
@@ -267,6 +271,7 @@ jobs:
 
   test-func:
     name: Functional tests
+    timeout-minutes: 30
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
     if: ${{ needs.changes.outputs.frontend == 'true' && github.event_name == 'pull_request' }}
     needs: [changes, build]
@@ -307,6 +312,7 @@ jobs:
   test-e2e:
     name: E2E tests
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
+    timeout-minutes: 30
     if: ${{ needs.changes.outputs.frontend == 'true' && github.event_name == 'pull_request' }}
     needs: [changes, build]
     env:
@@ -348,6 +354,7 @@ jobs:
   # continue-on-error keeps a failure from failing the workflow run.
   test-perf:
     name: Performance tests
+    timeout-minutes: 30
     runs-on: ubuntu-${{vars.RUNNER_VERSION}}
     if: ${{ needs.changes.outputs.frontend == 'true' && github.event_name == 'pull_request' }}
     needs: [changes, build]
